@@ -56,9 +56,13 @@ filter that stands the agent down in a storm.
   spike→fade, risk-check matrix).
 - **End-to-end demo on a local Anvil chain (id 133): 4 live trades.**
   A market mover pushed the price up ~40%; the agent warmed up, detected
-  the trend and bought 4 times (tx hashes in `agent/demo/DEMO-LOG.md`),
+  the trend and bought 4 times (tx hashes in `agent/demo/DEMO-LOG-LIVE.md`),
   then the position limit correctly blocked further buys at 50% of NAV.
-  Final NAV **+3.53%** vs day-start. Full log: `agent/demo/DEMO-LOG.md`.
+  Final NAV **+3.79%** vs day-start. Live terminal recording:
+  `demo-video-live.mp4` (98 s, 1080p — the actual session, not a render).
+  The first run (`agent/demo/DEMO-LOG.md`) landed at +3.53%; identical runs
+  vary by a few tenths of a percent because Anvil block timestamps track
+  wall-clock time — see the variance note in `DEMO-LOG-LIVE.md`.
 
 ## Quickstart
 

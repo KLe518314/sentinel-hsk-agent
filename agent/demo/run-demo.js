@@ -69,6 +69,14 @@ async function main() {
   console.log(`Agent live (dryRun=${agent.cfg.dryRun}), signer=${agent.signer.address}`);
 
   const TICKS = 30;
+  // Demo pacing only (wall-clock): pause between ticks so viewers can read
+  // each decision. NOTE: this pause CAN shift which ticks trade — Anvil
+  // block timestamps track wall-clock time, so the 1-second cooldown edge
+  // lands differently run to run (identical runs have produced final NAV
+  // +2.99% / +3.53% / +3.79%). The scenario, the 4-trade / 30-decision
+  // shape and the position-cap block are stable; only the exact trade
+  // ticks and final NAV vary by a few tenths of a percent.
+  const TICK_DELAY_MS = Number(process.env.TICK_DELAY_MS || 0);
   let moverNonce = await deployer.getNonce();
   for (let i = 0; i < TICKS; i++) {
     // Market mover: buy mHSK with 150 mUSDC every 3rd tick -> rising price.
@@ -110,6 +118,7 @@ async function main() {
     // Advance chain time so cooldowns / TWAP move.
     await provider.send("evm_increaseTime", [15]);
     await provider.send("evm_mine", []);
+    if (TICK_DELAY_MS) await new Promise((r) => setTimeout(r, TICK_DELAY_MS));
   }
 
   console.log("\n--- conversational interface ---");
