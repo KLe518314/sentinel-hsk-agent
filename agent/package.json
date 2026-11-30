@@ -1,0 +1,1 @@
+{"dependencies":{"ethers":"^6.13.0"},"description":"Sentinel — AI risk-gated trading agent on HSK Chain (HSK Chain Horizon Hackathon, Seoul, Track 1)","main":"index.js","name":"sentinel-agent","scripts":{"chat":"node chat.js","server":"node server.js","start":"node index.js","test":"node --test test/agent.test.js"},"type":"commonjs","version":"1.0.0"}
