@@ -64,10 +64,19 @@ through a constant-product MockAMM with a TWAP feed.)
 ## 4. Deployment (mainnet)
 
 - Chain: HSK Chain mainnet, https://mainnet.hsk.xyz, chain id 177.
-- Cost: gas is a fixed 500 gwei; full deploy ≈ 1.3–1.5 HSK ≈ **$0.10–0.12**
-  at HSK ≈ $0.08 (2026-11-30).
+- Cost (corrected 2026-12-01 by dry run, the old 1.3–1.5 HSK estimate
+  was wrong): `forge script` dry run against mainnet = **8,447,526 gas**;
+  at the fixed 500 gwei gas price that is **≈ 4.22 HSK ≈ $0.34** at HSK
+  ≈ $0.08. Buy **8 HSK (≈ $0.64)** so the deploy has margin after the
+  withdrawal fee.
+- Deployer wallet (fresh key, generated 2026-12-01): address
+  `0x89e3a851a88DD7101a33dFF74f5e318631A4C295`. Private key is in
+  `~/.hsk-sentinel/deployer.json` on the VM (600 perms, outside the repo,
+  never in chat or git). The same address is used as `AGENT_ADDRESS`.
 - Command (deploy only after kle approves the spend):
   `MAINNET_CONFIRM=yes forge script script/Deploy.s.sol --rpc-url https://mainnet.hsk.xyz --broadcast`
+  (run from the `contracts/` directory; forge lives in `~/.foundry/bin`,
+  add it to PATH first)
 - Note the rules: "Teams selected for the demo must deploy their smart
   contracts to HSK Chain Mainnet" and "Winning teams must deploy their
   projects on HSK Chain mainnet to claim a prize." Deployment is not a
